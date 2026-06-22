@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAS Tax Manager</title>
+<meta name="theme-color" content="#8B0000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JAS Tax">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="https://pub-d532512811d3434d9d1e27bcb4904ab2.r2.dev/icons/jas-icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -1431,6 +1438,53 @@ function showToast(msg, isErr) {
   t.className = 'show' + (isErr ? ' error' : '');
   setTimeout(() => t.className = '', 3000);
 }
+
+/* ===== PWA — Service Worker + Install Prompt (Red/Gold theme) ===== */
+(function initPWA() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('/sw.js').then(function(reg) {
+        reg.addEventListener('updatefound', function() {
+          var newSW = reg.installing;
+          newSW.addEventListener('statechange', function() {
+            if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+              showPWABanner('App updated — tap to refresh', true);
+            }
+          });
+        });
+      }).catch(function(e) { console.log('[SW]', e); });
+    });
+  }
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    setTimeout(function() { showPWABanner('Install JAS Tax on home screen', false); }, 3000);
+  });
+  window.addEventListener('appinstalled', function() {
+    deferredPrompt = null;
+    var b = document.getElementById('pwa-install');
+    if (b) b.remove();
+  });
+  function showPWABanner(msg, isUpdate) {
+    var id = isUpdate ? 'pwa-update' : 'pwa-install';
+    if (document.getElementById(id)) return;
+    var el = document.createElement('div');
+    el.id = id;
+    el.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5c0000;color:#FFF8EC;border:1px solid rgba(245,166,35,.5);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 24px rgba(0,0,0,.4);z-index:9999;font-family:Poppins,sans-serif;font-size:13.5px;max-width:calc(100vw - 32px);';
+    var btnTxt = isUpdate ? 'Refresh' : 'Install';
+    var btnAct = isUpdate ? 'window.location.reload()' : 'window._pwInstall()';
+    el.innerHTML = '<span style="flex:1">' + msg + '</span><button onclick="' + btnAct + '" style="background:#F5A623;color:#5c0000;border:none;border-radius:7px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px;flex-shrink:0;">' + btnTxt + '</button><button onclick="this.parentElement.remove()" style="background:none;border:none;color:rgba(255,248,236,.5);cursor:pointer;font-size:20px;padding:0 4px;line-height:1;">×</button>';
+    document.body.appendChild(el);
+  }
+  window._pwInstall = async function() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    var choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') { var b = document.getElementById('pwa-install'); if (b) b.remove(); }
+    deferredPrompt = null;
+  };
+})();
 </script>
 </body>
 </html>
