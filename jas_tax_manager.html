@@ -626,6 +626,17 @@ tr:last-child td { border-bottom: none; }
 // CONFIG
 // ═══════════════════════════════════════════════════════════
 const PROXY = 'https://yqmcmdnpatdbdsjxbdca.supabase.co/functions/v1/jas-proxy';
+
+var jasSelectedName='';
+function jasPickName(el,name){
+  jasSelectedName=name;
+  document.querySelectorAll('.jas-name-btn').forEach(function(b){
+    b.style.borderColor='#D0D5DD';b.style.background='#F9FAFB';
+  });
+  el.style.borderColor='#22C55E';el.style.background='#F0FDF4';
+  var ni=document.getElementById('pin-inp')||document.getElementById('pinInput')||document.getElementById('pin-input');
+  if(ni)ni.focus();
+}
 let SESSION = '';
 let currentFY = '2026-27';
 let currentTcsQ = 'Q1';
