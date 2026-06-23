@@ -292,7 +292,8 @@ tr:last-child td { border-bottom: none; }
     <div class="login-title">Tax Manager</div>
     <div class="login-sub">TCS · TDS · CA Reports</div>
     <label class="login-label">PIN</label>
-    <input class="login-input" type="password" id="pinInput" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter')document.getElementById('otpInput').focus()">
+    <div id="jas-name-grid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;"><button class="jas-name-btn" onclick="jasPickName(this,'Anil')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#075E54;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">A</div><span style="font-size:12px;font-weight:600;color:#fff;">Anil</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Preet')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">P</div><span style="font-size:12px;font-weight:600;color:#fff;">Preet</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Rocky')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#1976D2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">R</div><span style="font-size:12px;font-weight:600;color:#fff;">Rocky</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Shahin')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#7C5CFF;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">S</div><span style="font-size:12px;font-weight:600;color:#fff;">Shahin</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Afrinbanu')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#E91E63;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">A</div><span style="font-size:12px;font-weight:600;color:#fff;">Afrinbanu</span></button></div><div id="jas-name-err" style="font-size:12px;color:#FFB4B4;text-align:center;display:none;margin-bottom:4px;">Select your name first</div>
+  <input class="login-input" type="password" id="pinInput" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter')document.getElementById('otpInput').focus()">
     <label class="login-label">Authenticator Code</label>
     <input class="login-input" type="text" id="otpInput" maxlength="6" placeholder="000000" inputmode="numeric" onkeydown="if(event.key==='Enter')doLogin()">
     <button class="login-btn" onclick="doLogin()">Login</button>
@@ -643,20 +644,21 @@ let challansData = [];
 // AUTH
 // ═══════════════════════════════════════════════════════════
 async function doLogin() {
+  if(!jasSelectedName){var ne=document.getElementById('jas-name-err');if(ne)ne.style.display='block';return;}var ne2=document.getElementById('jas-name-err');if(ne2)ne2.style.display='none';
   const pin = document.getElementById('pinInput').value.trim();
   const otp = document.getElementById('otpInput').value.trim();
   const err = document.getElementById('loginErr');
   err.textContent = '';
   if (!pin || !otp) { err.textContent = 'Enter PIN and authenticator code.'; return; }
   try {
-    const r = await fetch(PROXY + '/auth', {
+    const r = await fetch(PROXY + '/login', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({pin, otp})
+      body: JSON.stringify({name:jasSelectedName, pin, otp})
     });
     const d = await r.json();
     if (d.success) {
-      SESSION = d.token;
+      SESSION = d.token;sessionStorage.setItem('jas_tax_name',d.name||jasSelectedName);sessionStorage.setItem('jas_tax_role',d.role||'staff');
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('app').style.display = 'flex';
       document.getElementById('app').style.flexDirection = 'column';
