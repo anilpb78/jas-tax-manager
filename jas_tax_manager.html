@@ -840,7 +840,7 @@ async function doLogin() {
   const pin = document.getElementById('pinInput').value.trim();
   const otp = document.getElementById('otpInput').value.trim();
   const err = document.getElementById('loginErr');
-  err.textContent = '';
+  if(err)err.textContent='';
   if (!pin || !otp) { err.textContent = 'Enter PIN and authenticator code.'; return; }
   try {
     const r = await fetch(PROXY + '/login', {
