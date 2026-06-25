@@ -281,23 +281,212 @@ tr:last-child td { border-bottom: none; }
 
 /* Export hint */
 .export-hint { font-size: 11px; color: #999; font-style: italic; }
+
+/* ── LOGIN — GenZ Violet Night ── */
+@keyframes ps-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes ps-float2{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes ps-shimmer{0%{background-position:200% center;}100%{background-position:-200% center;}}
+@keyframes ps-glow{0%,100%{opacity:0.6;}50%{opacity:1;}}
+@keyframes ps-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+#pin-screen,#loginScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;transition:background .3s;}
+.ps-dark{background:#08080E!important;}
+.ps-light{background:#F0EEFF!important;}
+.ps-blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.ps-b1{width:500px;height:500px;top:-180px;left:-120px;animation:ps-float 12s ease-in-out infinite;}
+.ps-b2{width:380px;height:380px;bottom:-130px;right:-80px;animation:ps-float2 14s ease-in-out infinite;}
+.ps-b3{width:200px;height:200px;top:50%;left:60%;animation:ps-float 9s ease-in-out infinite reverse;}
+.ps-dark .ps-b1{background:#3D1F99;opacity:0.45;}
+.ps-dark .ps-b2{background:#005F8A;opacity:0.3;}
+.ps-dark .ps-b3{background:#6B2FA0;opacity:0.2;}
+.ps-light .ps-b1{background:#C4B2FF;opacity:0.35;}
+.ps-light .ps-b2{background:#BAE6FD;opacity:0.45;}
+.ps-light .ps-b3{background:#DDD6FF;opacity:0.3;}
+.ps-card{position:relative;width:100%;max-width:400px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);z-index:10;}
+.ps-dark .ps-card{background:rgba(14,10,30,0.92);}
+.ps-light .ps-card{background:rgba(255,255,255,0.88);border-color:rgba(124,92,255,0.15);}
+.ps-topline{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(160,130,255,1),rgba(100,210,255,0.8),transparent);animation:ps-glow 3s ease-in-out infinite;}
+.ps-header{padding:24px 26px 20px;border-bottom:1px solid rgba(255,255,255,0.07);position:relative;}
+.ps-dark .ps-header{background:linear-gradient(135deg,rgba(124,92,255,0.22),rgba(0,140,200,0.12));}
+.ps-light .ps-header{background:linear-gradient(135deg,rgba(124,92,255,0.1),rgba(0,140,200,0.06));border-bottom-color:rgba(124,92,255,0.1);}
+.ps-logo-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.ps-logo-left{display:flex;align-items:center;gap:10px;}
+.ps-gem{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7C5CFF,#00B4D8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(124,92,255,0.45);flex-shrink:0;}
+.ps-gem svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.ps-bname{font-family:'Bricolage Grotesque',sans-serif;font-size:13.5px;font-weight:700;}
+.ps-dark .ps-bname{color:#FFFFFF;}
+.ps-light .ps-bname{color:#1A0F3C;}
+.ps-bsub{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.ps-dark .ps-bsub{color:#C4B2FF;}
+.ps-light .ps-bsub{color:#7C5CFF;}
+.ps-tog{display:flex;align-items:center;gap:5px;border-radius:999px;padding:5px 11px;cursor:pointer;border:none;font-family:'Inter',sans-serif;font-size:10px;font-weight:600;transition:all .15s;}
+.ps-dark .ps-tog{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.55);}
+.ps-dark .ps-tog svg{stroke:rgba(255,255,255,0.55);}
+.ps-light .ps-tog{background:rgba(124,92,255,0.08);border:1px solid rgba(124,92,255,0.2);color:rgba(124,92,255,0.7);}
+.ps-light .ps-tog svg{stroke:rgba(124,92,255,0.7);}
+.ps-tog svg{width:13px;height:13px;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.ps-hero{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-0.5px;background:linear-gradient(135deg,#FFFFFF 0%,#D4C6FF 40%,#90D5FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:ps-shimmer 5s linear infinite;}
+.ps-light .ps-hero{background:linear-gradient(135deg,#1A0F3C 0%,#5A3ADB 50%,#0077B6 100%);-webkit-background-clip:text;background-clip:text;background-size:200% auto;}
+.ps-hero-sub{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;margin-top:6px;}
+.ps-dark .ps-hero-sub{color:#A89FC0;}
+.ps-light .ps-hero-sub{color:#6B5F8A;}
+.ps-body{padding:20px 26px 24px;}
+.ps-slbl{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.ps-dark .ps-slbl{color:#B8A8FF;}
+.ps-light .ps-slbl{color:#7C5CFF;}
+.ps-slbl::after{content:'';flex:1;height:1px;}
+.ps-dark .ps-slbl::after{background:linear-gradient(90deg,rgba(180,160,255,0.3),transparent);}
+.ps-light .ps-slbl::after{background:linear-gradient(90deg,rgba(124,92,255,0.2),transparent);}
+.ps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:20px;}
+.ps-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 3px 10px;border-radius:14px;cursor:pointer;transition:all .18s;}
+.ps-dark .ps-tile{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);}
+.ps-light .ps-tile{background:rgba(124,92,255,0.05);border:1px solid rgba(124,92,255,0.1);}
+.ps-dark .ps-tile.ps-sel{background:rgba(124,92,255,0.18);border-color:rgba(160,130,255,0.65);transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,92,255,0.2),inset 0 1px 0 rgba(255,255,255,0.1);}
+.ps-light .ps-tile.ps-sel{background:rgba(124,92,255,0.12);border-color:rgba(124,92,255,0.45);transform:translateY(-2px);box-shadow:0 6px 16px rgba(124,92,255,0.15);}
+.ps-av{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:#fff;}
+.ps-av.hex{clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
+.ps-av.circle{border-radius:50%;}
+.ps-av.shield{clip-path:polygon(50% 0%,100% 20%,100% 70%,50% 100%,0% 70%,0% 20%);}
+.ps-av.diamond{clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);}
+.ps-av.star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.ps-av.av-anil{background:linear-gradient(135deg,#7C5CFF,#A882FF);}
+.ps-av.av-preet{background:linear-gradient(135deg,#0096C7,#48CAE4);}
+.ps-av.av-rocky{background:linear-gradient(135deg,#00B47A,#00DC9A);}
+.ps-av.av-shahin{background:linear-gradient(135deg,#E0007A,#FF4DA6);}
+.ps-av.av-afrin{background:linear-gradient(135deg,#E64A19,#FF7043);}
+.ps-tile.ps-sel .ps-av{filter:drop-shadow(0 0 7px rgba(160,130,255,0.65));}
+.ps-tname{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;}
+.ps-dark .ps-tname{color:#9B8EC4;}
+.ps-light .ps-tname{color:#8B7BB0;}
+.ps-tile.ps-sel .ps-tname{color:#FFFFFF!important;}
+.ps-light .ps-tile.ps-sel .ps-tname{color:#1A0F3C!important;}
+.ps-pin-row{display:flex;gap:8px;margin-bottom:20px;cursor:pointer;}
+.ps-dot{flex:1;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.ps-dark .ps-dot{border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.03);}
+.ps-light .ps-dot{border:1.5px solid rgba(124,92,255,0.15);background:rgba(124,92,255,0.04);}
+.ps-dark .ps-dot.ps-filled{background:rgba(124,92,255,0.15);border-color:#9D7BFF;box-shadow:0 0 12px rgba(124,92,255,0.22);}
+.ps-light .ps-dot.ps-filled{background:rgba(124,92,255,0.1);border-color:#7C5CFF;box-shadow:0 0 10px rgba(124,92,255,0.14);}
+.ps-dot-core{width:12px;height:12px;border-radius:50%;animation:ps-pulse 1.8s ease-in-out infinite;}
+.ps-dark .ps-dot-core{background:linear-gradient(135deg,#D4C6FF,#9D7BFF);box-shadow:0 0 8px rgba(157,123,255,0.9);}
+.ps-light .ps-dot-core{background:linear-gradient(135deg,#9D7BFF,#7C5CFF);box-shadow:0 0 6px rgba(124,92,255,0.6);}
+.ps-otp{width:100%;padding:13px 16px;border-radius:14px;outline:none;font-family:'Space Mono',monospace;font-size:22px;font-weight:700;letter-spacing:14px;text-align:center;transition:border-color .2s,box-shadow .2s;caret-color:#9D7BFF;margin-bottom:18px;}
+.ps-dark .ps-otp{background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);color:#FFFFFF;}
+.ps-dark .ps-otp:focus{border-color:#7C5CFF;box-shadow:0 0 0 3px rgba(124,92,255,0.15);}
+.ps-dark .ps-otp::placeholder{color:rgba(255,255,255,0.18);letter-spacing:8px;font-size:16px;}
+.ps-light .ps-otp{background:#FFFFFF;border:1.5px solid rgba(124,92,255,0.2);color:#1A0F3C;}
+.ps-light .ps-otp:focus{border-color:#7C5CFF;box-shadow:0 0 0 3px rgba(124,92,255,0.1);}
+.ps-light .ps-otp::placeholder{color:rgba(26,15,60,0.2);letter-spacing:8px;font-size:16px;}
+.ps-btn{width:100%;padding:15px;border-radius:16px;cursor:pointer;background:linear-gradient(135deg,#7C5CFF,#5A3FD8);box-shadow:0 8px 28px rgba(124,92,255,0.4);user-select:none;transition:transform .15s,box-shadow .15s,background .15s;}
+.ps-btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(124,92,255,0.5);background:linear-gradient(135deg,#8D70FF,#6A4FE8);}
+.ps-btn:active{transform:translateY(1px);box-shadow:0 4px 14px rgba(124,92,255,0.25);}
+.ps-btn-inner{display:flex;align-items:center;justify-content:center;gap:10px;}
+.ps-btn-txt{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;color:#FFFFFF;letter-spacing:-0.2px;}
+.ps-btn-arr{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ps-btn-arr svg{width:11px;height:11px;stroke:#FFFFFF;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ps-err{font-family:'Inter',sans-serif;font-size:12px;text-align:center;margin-top:6px;}
+.ps-dark .ps-err{color:#FF8A95;}
+.ps-light .ps-err{color:#C1121F;}
+.ps-footer{margin-top:16px;padding:10px 14px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.ps-dark .ps-footer{background:rgba(124,92,255,0.09);border:1px solid rgba(160,130,255,0.2);}
+.ps-light .ps-footer{background:rgba(124,92,255,0.06);border:1px solid rgba(124,92,255,0.15);}
+.ps-footer svg{width:12px;height:12px;fill:none;stroke-width:2;flex-shrink:0;}
+.ps-dark .ps-footer svg{stroke:#B8A8FF;}
+.ps-light .ps-footer svg{stroke:#7C5CFF;}
+.ps-footer-txt{font-family:'Space Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:0.7px;}
+.ps-dark .ps-footer-txt{color:#C4B5FF;}
+.ps-light .ps-footer-txt{color:#7C5CFF;}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
-<div id="loginScreen">
-  <div class="login-card">
-    <div class="login-badge">JAS</div>
-    <div class="login-title">Tax Manager</div>
-    <div class="login-sub">TCS · TDS · CA Reports</div>
-    <label class="login-label">PIN</label>
-    <div id="jas-name-grid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;"><button class="jas-name-btn" onclick="jasPickName(this,'Anil')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid #D0D5DD;border-radius:12px;background:#F9FAFB;cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#075E54;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">A</div><span style="font-size:12px;font-weight:600;color:#1A1A2E;">Anil</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Preet')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid #D0D5DD;border-radius:12px;background:#F9FAFB;cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">P</div><span style="font-size:12px;font-weight:600;color:#1A1A2E;">Preet</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Rocky')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid #D0D5DD;border-radius:12px;background:#F9FAFB;cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#1976D2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">R</div><span style="font-size:12px;font-weight:600;color:#1A1A2E;">Rocky</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Shahin')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid #D0D5DD;border-radius:12px;background:#F9FAFB;cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#7C5CFF;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">S</div><span style="font-size:12px;font-weight:600;color:#1A1A2E;">Shahin</span></button><button class="jas-name-btn" onclick="jasPickName(this,'Afrinbanu')" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:2px solid #D0D5DD;border-radius:12px;background:#F9FAFB;cursor:pointer;min-width:68px;min-height:72px;font-family:inherit;"><div style="width:38px;height:38px;border-radius:50%;background:#E91E63;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;">A</div><span style="font-size:12px;font-weight:600;color:#1A1A2E;">Afrinbanu</span></button></div><div id="jas-name-err" style="font-size:12px;color:#FFB4B4;text-align:center;display:none;margin-bottom:4px;">Select your name first</div>
-  <input class="login-input" type="password" id="pinInput" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter')document.getElementById('otpInput').focus()">
-    <label class="login-label">Authenticator Code</label>
-    <input class="login-input" type="text" id="otpInput" maxlength="6" placeholder="000000" inputmode="numeric" onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="login-btn" onclick="doLogin()">Login</button>
-    <div class="login-err" id="loginErr"></div>
+<div id="loginScreen" class="ps-dark">
+<script>
+(function(){
+  var dark=localStorage.getItem('jas_tax_dark');
+  var ps=document.getElementById('loginScreen');
+  if(dark==='0'){ps.classList.remove('ps-dark');ps.classList.add('ps-light');}
+})();
+var jasSelectedName='Anil';
+var _psPin='';
+function psToggleTheme(){
+  var ps=document.getElementById('loginScreen');
+  var isLight=ps.classList.toggle('ps-light');
+  ps.classList.toggle('ps-dark',!isLight);
+  try{localStorage.setItem('jas_tax_dark',isLight?'0':'1');}catch(e){}
+  var tog=document.getElementById('ps-tog-icon-loginScreen');
+  if(tog)tog.innerHTML=isLight?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+function jasPickName(name){
+  jasSelectedName=name;
+  document.querySelectorAll('#loginScreen .ps-tile').forEach(function(t){t.classList.remove('ps-sel');});
+  var t=document.querySelector('#loginScreen .ps-tile[data-name="'+name+'"]');
+  if(t)t.classList.add('ps-sel');
+  _psPin='';psRenderDots_loginScreen();
+  document.getElementById('pinInput').value='';
+  document.getElementById('pinInput').focus();
+}
+function psRenderDots_loginScreen(){
+  var dots=document.querySelectorAll('#loginScreen .ps-dot');
+  dots.forEach(function(d,i){
+    d.classList.toggle('ps-filled',i<_psPin.length);
+    var c=d.querySelector('.ps-dot-core');
+    if(c)c.style.display=i<_psPin.length?'block':'none';
+  });
+}
+</script>
+  <div class="ps-blob ps-b1"></div>
+  <div class="ps-blob ps-b2"></div>
+  <div class="ps-blob ps-b3"></div>
+  <div class="ps-card">
+    <div class="ps-topline"></div>
+    <div class="ps-header">
+      <div class="ps-logo-row">
+        <div class="ps-logo-left">
+          <div class="ps-gem"><svg viewBox="0 0 20 20"><polygon points="10,2 17,6 17,14 10,18 3,14 3,6"/><line x1="10" y1="2" x2="10" y2="10"/><line x1="3" y1="6" x2="10" y2="10"/><line x1="17" y1="6" x2="10" y2="10"/></svg></div>
+          <div>
+            <div class="ps-bname">JAS Tours &amp; Travels</div>
+            <div class="ps-bsub">TCS &middot; TDS Manager</div>
+          </div>
+        </div>
+        <div class="ps-tog" onclick="psToggleTheme()" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24"><g id="ps-tog-icon-loginScreen"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg>
+        </div>
+      </div>
+      <div class="ps-hero">Welcome<br>back ✦</div>
+      <div class="ps-hero-sub">Pick your profile and sign in below</div>
+    </div>
+    <div class="ps-body">
+      <div class="ps-slbl">Who's logging in</div>
+      <div class="ps-grid">
+        <div class="ps-tile ps-sel" data-name="Anil" onclick="jasPickName('Anil')" role="button" tabindex="0"><div class="ps-av hex av-anil">A</div><span class="ps-tname">Anil</span></div>
+        <div class="ps-tile" data-name="Preet" onclick="jasPickName('Preet')" role="button" tabindex="0"><div class="ps-av circle av-preet">P</div><span class="ps-tname">Preet</span></div>
+        <div class="ps-tile" data-name="Rocky" onclick="jasPickName('Rocky')" role="button" tabindex="0"><div class="ps-av shield av-rocky">R</div><span class="ps-tname">Rocky</span></div>
+        <div class="ps-tile" data-name="Shahin" onclick="jasPickName('Shahin')" role="button" tabindex="0"><div class="ps-av diamond av-shahin">S</div><span class="ps-tname">Shahin</span></div>
+        <div class="ps-tile" data-name="Afrinbanu" onclick="jasPickName('Afrinbanu')" role="button" tabindex="0"><div class="ps-av star av-afrin">A</div><span class="ps-tname">Afrinbanu</span></div>
+      </div>
+      <div id="jas-name-err-loginScreen" class="ps-err" style="display:none;margin-bottom:8px;">Please select your name first</div>
+      <div class="ps-slbl">Your PIN</div>
+      <div class="ps-pin-row" onclick="document.getElementById('pinInput').focus()">
+        <div class="ps-dot"><div class="ps-dot-core" style="display:none;"></div></div>
+        <div class="ps-dot"><div class="ps-dot-core" style="display:none;"></div></div>
+        <div class="ps-dot"><div class="ps-dot-core" style="display:none;"></div></div>
+        <div class="ps-dot"><div class="ps-dot-core" style="display:none;"></div></div>
+      </div>
+      <input type="password" id="pinInput" maxlength="4" autocomplete="off" inputmode="numeric" style="position:absolute;opacity:0;pointer-events:auto;width:1px;height:1px;top:0;left:0;" oninput="(function(v){_psPin=v;psRenderDots_loginScreen();})(this.value)" onkeydown="if(event.key==='Enter')document.getElementById('otpInput').focus()">
+      <div class="ps-slbl">Authenticator code</div>
+      <input class="ps-otp" type="tel" id="otpInput" maxlength="6" placeholder="· · · · · ·" autocomplete="off" inputmode="numeric" onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="ps-btn" role="button" tabindex="0" onclick="doLogin()">
+        <div class="ps-btn-inner">
+          <span class="ps-btn-txt">Sign in securely</span>
+          <div class="ps-btn-arr"><svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+      <div class="ps-err" id="ps-err-loginScreen" style="display:none;"></div>
+      <div class="ps-footer">
+        <svg viewBox="0 0 14 14"><path d="M7 1L12 4V8C12 11 7 13 7 13S2 11 2 8V4L7 1Z"/></svg>
+        <span class="ps-footer-txt">HMAC &middot; TOTP &middot; PBKDF2 &middot; SECURED</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -628,15 +817,7 @@ tr:last-child td { border-bottom: none; }
 const PROXY = 'https://yqmcmdnpatdbdsjxbdca.supabase.co/functions/v1/jas-proxy';
 
 var jasSelectedName='';
-function jasPickName(el,name){
-  jasSelectedName=name;
-  document.querySelectorAll('.jas-name-btn').forEach(function(b){
-    b.style.borderColor='#D0D5DD';b.style.background='#F9FAFB';
-  });
-  el.style.borderColor='#22C55E';el.style.background='#F0FDF4';
-  var ni=document.getElementById('pin-inp')||document.getElementById('pinInput')||document.getElementById('pin-input');
-  if(ni)ni.focus();
-}
+
 let SESSION = '';
 let currentFY = '2026-27';
 let currentTcsQ = 'Q1';
@@ -683,6 +864,10 @@ async function doLogin() {
 function doLock() {
   SESSION = '';
   document.getElementById('loginScreen').style.display = 'flex';
+  _psPin=''; if(typeof psRenderDots_loginScreen==='function')psRenderDots_loginScreen();
+  jasSelectedName='Anil';
+  document.querySelectorAll('#loginScreen .ps-tile').forEach(function(t){t.classList.remove('ps-sel');});
+  var ft=document.querySelector('#loginScreen .ps-tile[data-name="Anil"]');if(ft)ft.classList.add('ps-sel');
   document.getElementById('app').style.display = 'none';
   document.getElementById('pinInput').value = '';
   document.getElementById('otpInput').value = '';
