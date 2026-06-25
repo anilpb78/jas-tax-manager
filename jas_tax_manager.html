@@ -816,7 +816,7 @@ function psRenderDots_loginScreen(){
 // ═══════════════════════════════════════════════════════════
 const PROXY = 'https://yqmcmdnpatdbdsjxbdca.supabase.co/functions/v1/jas-proxy';
 
-var jasSelectedName='';
+// jasSelectedName declared in login block above
 
 let SESSION = '';
 let currentFY = '2026-27';
@@ -836,7 +836,7 @@ let challansData = [];
 // AUTH
 // ═══════════════════════════════════════════════════════════
 async function doLogin() {
-  if(!jasSelectedName){var ne=document.getElementById('jas-name-err');if(ne)ne.style.display='block';return;}var ne2=document.getElementById('jas-name-err');if(ne2)ne2.style.display='none';
+  if(!jasSelectedName){var ne=document.getElementById('jas-name-err-loginScreen');if(ne)ne.style.display='block';return;}var ne2=document.getElementById('jas-name-err-loginScreen');if(ne2)ne2.style.display='none';
   const pin = document.getElementById('pinInput').value.trim();
   const otp = document.getElementById('otpInput').value.trim();
   const err = document.getElementById('loginErr');
